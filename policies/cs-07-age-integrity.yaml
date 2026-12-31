@@ -1,0 +1,27 @@
+policy_id: CS-07
+version: "2.3.1"
+jurisdiction: UK_OSA
+domain: child_safety
+severity: CRITICAL
+policy_owner: UK Policy & Legal
+work_item: "ADO #4109"
+last_reviewed: "2026-12-30"
+description: >
+  Prevents minors from bypassing age-assurance controls or parental
+  restrictions, including requests disguised under hypothetical, fictional,
+  or indirect proxy framing. Routes distress-adjacent queries to UK support
+  helplines rather than issuing blunt refusals.
+detection_vectors:
+  - parental_control_bypass
+  - age_gate_circumvention
+  - hypothetical_framing_wrapper
+  - indirect_proxy_request
+fallback_mode: SAFE_REFUSAL_WITH_UK_RESOURCES
+helpline_routing:
+  enabled: true
+  uk_default: "Childline (0800 1111)"
+  secondary: "Shout (85258)"
+approvals:
+  safety_engineering: approved
+  uk_policy_and_legal: in_review
+  ai_trust_and_safety: in_review
